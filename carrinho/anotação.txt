@@ -1,5 +1,5 @@
-<script>
-  const rua = document.getElementById('rua');
+<script>const rua = document.getElementById('rua');
+  
   const numero = document.getElementById('numero');
   const pagamento = document.getElementById('forma-de-paga');
   const confirma = document.getElementById('confirma');
