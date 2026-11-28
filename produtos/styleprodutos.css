@@ -155,6 +155,84 @@ header {
   background: #fbaf00;
 }
 
+/* preço + estoque de um lado, botão do carrinho do outro */
+
+.linha-compra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-carrinho {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #00af54;
+  border: 2px solid #00af54;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-carrinho svg {
+  width: 26px;
+  height: 26px;
+}
+
+.btn-carrinho:hover:not(:disabled) {
+  color: #00af54;
+  background: #ffffff;
+}
+
+.btn-carrinho:disabled {
+  color: #8a9a95;
+  background: #d9e4e0;
+  border-color: #d9e4e0;
+  cursor: not-allowed;
+}
+
+/* botão Comprar fixo no canto inferior direito */
+
+.btn-comprar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: #00af54;
+  border: 2px solid #00af54;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-comprar:hover {
+  color: #00af54;
+  background: #ffffff;
+}
+
+.btn-comprar .contador {
+  min-width: 28px;
+  padding: 2px 8px;
+  text-align: center;
+  font-size: 15px;
+  color: #7f534b;
+  background: #ffd639;
+  border-radius: 999px;
+}
+
 /* telas menores */
 
 @media (max-width: 1000px) {

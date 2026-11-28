@@ -11,7 +11,7 @@
         <span class="loja">Girasole</span>
         <nav class="nav">
     <a href="/">Página Principal</a>
-    <a href="produtos.html" class="ativo">Produtos</a>
+    <a href="../produtos/produtos.html" class="ativo">Produtos</a>
     <a href="">Login</a>
     <a href="../carrinho/Carrinho.html">Carrinho</a>
         </nav>
@@ -31,7 +31,7 @@
             <div class="campo">
                 <label>Categoria</label>
                 <select id="categoria">
-                    <option>Ex: flores</option>
+                    <option value="" disabled selected>Ex: flores</option>
                     <option>Plantas em Vaso</option>
                     <option>Flores e Buquês</option>
                 </select>
@@ -40,6 +40,7 @@
                 <label>Estoque: </label>
                 <input type="number" id="nome" placeholder="Ex: 42">
             </div>
+            <button class="btn btn-editar btn-salvar" id="btn_salvar">Adicionar</button>
         </div>
 
         <!--Tabela-->
@@ -54,41 +55,11 @@
                 </tr>
             </thead>
             <tbody>
-                <!--javascript-->
-                <!--linhas de exemplo (apague quando o javascript gerar as linhas)-->
-                <tr>
-                    <td>Rosas</td>
-                    <td>R$ 67,69</td>
-                    <td>Flores e Buquês</td>
-                    <td>42</td>
-                    <td class="acoes">
-                        <button class="btn btn-editar">Editar</button>
-                        <button class="btn btn-deletar">Deletar</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Girassol</td>
-                    <td>R$ 35,00</td>
-                    <td>Plantas em Vaso</td>
-                    <td>18</td>
-                    <td class="acoes">
-                        <button class="btn btn-editar">Editar</button>
-                        <button class="btn btn-deletar">Deletar</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Buquê de Margaridas</td>
-                    <td>R$ 89,90</td>
-                    <td>Flores e Buquês</td>
-                    <td>7</td>
-                    <td class="acoes">
-                        <button class="btn btn-editar">Editar</button>
-                        <button class="btn btn-deletar">Deletar</button>
-                    </td>
-                </tr>
+                <!--as linhas são geradas pelo ../script.js-->
             </tbody>
         </table>
 
     </div>
+    <script src="../script.js"></script>
 </body>
 </html>

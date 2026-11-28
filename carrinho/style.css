@@ -1,103 +1,159 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
   font-family: system-ui, sans-serif;
-  background: #474949;
-  min-height: 200vh;
+  background: #eafdf8;
+  color: #7f534b;
+  min-height: 100vh;
 }
 
+/* header (igual ao das outras páginas) */
+
 header {
-  position:static;
+  position: static;
   top: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  padding: 8px 16px;
-  background: #fbaf00;
-  border-bottom: 1px solid #fff4df;
+  padding: 14px 24px;
+  background: #7f534b;
+  border-bottom: 5px solid #00af54;
+}
+
+.loja {
+  color: #ffd639;
+  font-size: 21px;
+  font-weight: 600;
+  margin-right: auto;
 }
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
 }
 
 .nav a {
-  color: #0040ff;
+  color: #eafdf8;
   text-decoration: none;
-  font-size: 13px;
-  padding: 6px 16px;
-  border: 1px solid #3a3f4b;
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid #eafdf8;
   border-radius: 999px;
 }
 
 .nav a:hover {
-  border-color: #7c8cff;
+  color: #ffd639;
+  border-color: #ffd639;
 }
 
-.loja {
-  color: #e6e8ee;
+.nav a.ativo {
+  background: #ffd639;
+  border-color: #ffd639;
+  color: #7f534b;
   font-weight: 600;
-  margin-right: auto;
-  size: 0cqmin;
 }
+
+/* cartão do carrinho */
 
 .container {
-  max-width: 970px;
-  margin: 0 auto;
-  padding: 16px;
-  border: 1px solid #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px hsla(0, 0%, 100%, 0.2);
-  background-color: aliceblue;
-  margin-top: 80px;
-  
+  width: 94%;
+  max-width: 1000px;
+  margin: 40px auto 64px;
+  padding: 32px;
+  background: #ffffff;
+  border: 2px solid #ffd639;
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.btn, select{
-  border-radius: 15px;
-  background-color: rgb(255, 255, 255);
-  border-color: brown;
-  max-width: 178px;
+.container h1 {
+  width: 100%;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  font-size: 32px;
+  border-bottom: 4px solid #00af54;
 }
 
-.container { min-height: 70vh; }
-
-/* Layout principal */
 .layout {
-  display: flex;
-  flex: 1;
-  gap: 16px;
   width: 100%;
-  align-items: stretch;
-  margin-top: auto;
 }
 
-/* Produtos no topo, formulário colado embaixo */
 .principal {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  gap: 20px;
+}
+
+.principal hr {
+  width: 100%;
+  border: none;
+  border-top: 2px solid #ffd639;
+}
+
+.produtos_carrinho {
   width: 100%;
 }
 
-.principal hr { width: 100%; }
+.vazio {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.7;
+}
 
-/* Formulário: campos lado a lado no canto inferior */
+/* tabela do carrinho */
+
+.tabela-carrinho {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #ffd639;
+  border-radius: 24px;
+}
+
+.tabela-carrinho th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  color: #7f534b;
+  background: #fbaf00;
+}
+
+.tabela-carrinho td {
+  padding: 16px 20px;
+  font-size: 17px;
+  border-top: 1px solid #ffd639;
+}
+
+.tabela-carrinho th + th,
+.tabela-carrinho td + td {
+  border-left: 1px solid #ffd639;
+}
+
+.tabela-carrinho tbody tr:nth-child(even) {
+  background: #eafdf8;
+}
+
+/* forma de pagamento */
+
 .form-compra {
+  width: 100%;
   display: flex;
-  flex-direction: row;
   align-items: flex-end;
   gap: 12px;
-  width: 100%;
-  margin-top: 12px;
 }
 
 .campo {
@@ -108,65 +164,108 @@ header {
   min-width: 0;
 }
 
-.campo-numero { flex: 0 0 110px; }
-
-.form-compra input,
-.form-compra select {
-  width: 100%;
-  max-width: none;
-  padding: 8px 10px;
-  border: 1px solid #3a3f4b;
-  border-radius: 15px;
-  font-size: 14px;
+.campo label {
+  padding-left: 6px;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-.form-compra input { background: #fff; }
+.form-compra select {
+  width: 100%;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 17px;
+  color: #7f534b;
+  background: #ffffff;
+  border: 2px solid #ffd639;
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
 
-/* Bloco inferior: Resumo e Botão lado a lado */
+.form-compra select:focus {
+  border-color: #00af54;
+  box-shadow: 0 0 0 4px rgba(0, 175, 84, 0.18);
+}
+
+/* total e botão de confirmar */
+
 .rodape-carrinho {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  max-width: 320px;
-  margin-top: 20px;
-  gap: 12px;
+  margin-top: 24px;
 }
 
 .resumo {
-  padding: 10px 16px;
-  border: 1px solid #3a3f4b;
-  border-radius: 15px;
-  background: #ffffff;
-  text-align: center;
   flex: 1;
+  padding: 12px 24px;
+  text-align: center;
+  background: #eafdf8;
+  border: 2px solid #ffd639;
+  border-radius: 999px;
 }
 
-.resumo .total { font-weight: 700; font-size: 16px; }
+.resumo .total {
+  font-size: 20px;
+  font-weight: 700;
+}
 
-.rodape-carrinho .btn {
-  flex: 1;
-  padding: 11px;
-  max-width: none;
-  cursor: pointer;
+/* botões */
+
+.btn {
+  font: inherit;
+  font-size: 17px;
   font-weight: 600;
-  text-align: center;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.btn:disabled {
-  background-color: #c9ced8;
-  border-color: #9aa0ad;
-  color: #6b7280;
+#confirma {
+  color: #ffffff;
+  background: #00af54;
+  border-color: #00af54;
+}
+
+#confirma:hover:not(:disabled) {
+  color: #00af54;
+  background: #ffffff;
+}
+
+.btn-remover {
+  padding: 8px 20px;
+  font-size: 15px;
+  color: #ffffff;
+  background: #7f534b;
+  border-color: #7f534b;
+}
+
+.btn-remover:hover {
+  color: #7f534b;
+  background: #ffffff;
+}
+
+.btn:disabled,
+#confirma:disabled {
+  color: #8a9a95;
+  background: #d9e4e0;
+  border-color: #d9e4e0;
   cursor: not-allowed;
 }
 
 @media (max-width: 700px) {
-  .form-compra {
-    flex-direction: column;
-    align-items: stretch;
+  .container {
+    padding: 20px;
   }
-  .campo-numero { flex: none; }
+
   .rodape-carrinho {
     flex-direction: column;
+    align-items: stretch;
   }
 }

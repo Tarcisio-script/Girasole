@@ -202,3 +202,9 @@ td.acoes .btn + .btn {
   color: #7f534b;
   background: #ffffff;
 }
+
+/* botão Adicionar/Salvar do formulário */
+.btn-salvar {
+  font-size: 18px;
+  padding: 14px 32px;
+}
