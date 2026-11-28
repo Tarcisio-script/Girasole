@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <span class="loja">Girasole</span>
+  <nav class="nav">
+    <a href="/">Página Principal</a>
+    <a href="/produtos">Produtos</a>
+    <a href="/login">Login</a>
+    <a href="/carrinho">Carrinho</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Carrinho</h1>
+
+  <div class="layout">
+    <section class="principal">
+      <div class="produtos_carrinho">
+      <!--JAVASCRIPT-->
+      </div>
+      <hr>
+
+      <form id="form-compra" class="form-compra" novalidate>
+        <div class="campo">
+          <label for="forma-de-paga">Forma de pagamento</label>
+          <select id="forma-de-paga" required>
+            <option value="">Selecione...</option>
+            <option>Pix</option>
+            <option>Boleto</option>
+            <option>Cartão de Credito</option>
+            <option>Cartão de debito</option>
+          </select>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="rodape-carrinho">
+    <aside class="resumo">
+      <p class="total">Total: <span id="total-valor">R$ 0,00</span></p>
+    </aside>
+    <button class="btn" id="confirma" type="submit" form="form-compra" disabled>Confirmar compra</button>
+  </div>
+</div>
+
+</body>
+</html>

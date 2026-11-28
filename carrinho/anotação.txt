@@ -1,0 +1,49 @@
+<script>
+  const rua = document.getElementById('rua');
+  const numero = document.getElementById('numero');
+  const pagamento = document.getElementById('forma-de-paga');
+  const confirma = document.getElementById('confirma');
+  const lista = document.querySelector('.produtos_carrinho');
+
+  // Habilita o botão só quando tudo estiver preenchido (e houver itens no carrinho)
+  function validar() {
+    const itens = Number(document.getElementById('total-itens').textContent);
+    const ok = rua.value.trim() && numero.value.trim() && pagamento.value && itens > 0;
+    confirma.disabled = !ok;
+  }
+
+  // Atualiza o resumo. Chame no seu JS: atualizarTotal(itens, valorTotal)
+  function atualizarTotal(itens, valor) {
+    document.getElementById('total-itens').textContent = itens;
+    document.getElementById('total-valor').textContent =
+      valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    validar();
+  }
+
+  // Cálculo automático: cada produto no carrinho deve ter data-preco e data-qtd
+  // Ex: <div class="item" data-preco="49.90" data-qtd="2">...</div>
+  function recalcular() {
+    let itens = 0, total = 0;
+    lista.querySelectorAll('[data-preco]').forEach(el => {
+      const qtd = Number(el.dataset.qtd || 1);
+      itens += qtd;
+      total += Number(el.dataset.preco) * qtd;
+    });
+    atualizarTotal(itens, total);
+  }
+  new MutationObserver(recalcular).observe(lista, { childList: true, subtree: true, attributes: true });
+
+  [rua, numero, pagamento].forEach(el => {
+    el.addEventListener('input', validar);
+    el.addEventListener('change', validar);
+  });
+
+  document.getElementById('form-compra').addEventListener('submit', e => {
+    e.preventDefault();
+    if (confirma.disabled) return;
+    alert('Compra confirmada!\nEndereço: ' + rua.value + ', ' + numero.value +
+          '\nPagamento: ' + pagamento.value);
+  });
+
+  validar();
+</script>
