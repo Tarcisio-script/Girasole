@@ -118,7 +118,7 @@ if (areaProdutos) {
   desenharProdutos();
   atualizarBotaoComprar();
 }
--
+
 const areaCarrinho = document.querySelector('.produtos_carrinho');
 const selectPagamento = document.getElementById('forma-de-paga');
 const btnConfirma = document.getElementById('confirma');
