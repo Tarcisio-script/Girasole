@@ -268,3 +268,17 @@ if (btnSalvar) {
   btnSalvar.addEventListener('click', salvarProduto);
   desenharTabela();
 }
+
+const bnt_login = Document.getElementById(bnt_login);
+const nome_login = Document.getElementById(nome_login);
+const email_login = Document.getElementById(email_login);
+const senha_login = Document.getElementById(senha_login);
+const telefone_login = Document.getElementById(telefone_login);
+const endereco_login = Document.getElementById(endereco_login);
+const numero_login = Document.getElementById(numero_login);
+
+bnt_login.addEventListener('click', confirma_login);
+
+function  confirma_login() {
+  alert('A função rodou!');
+}
