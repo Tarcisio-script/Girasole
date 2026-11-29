@@ -1,0 +1,28 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;   /* header em cima, conteúdo embaixo */
+  background: var(--menta);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--marrom);
+}
+
+/* novo: centraliza só o cartão, ocupando o espaço que sobra */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* escopo nos elementos do cartão, para não afetar o resto do site */
+.card h1 {
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+
+.card p {
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
