@@ -277,17 +277,29 @@ const telefone_login = document.getElementById('telefone_login');
 const endereco_login = document.getElementById('endereco_login');
 const numero_login = document.getElementById('numero_login');
 
-bnt_login.addEventListener('click', confirma_login);
+function lerLogin() {
+  const texto = sessionStorage.getItem('login');
+  if (!texto) return [];
+  return texto.split('|');
+}
+
+function salvarLogin() {
+  sessionStorage.setItem('login', login.join('|'));
+}
+
+let login = lerLogin();
 
 function confirma_login(event) {
   event.preventDefault();
 
   if (nome_login.value === "adm123" && senha_login.value === "6767") {
+    login = [nome_login.value, senha_login.value];
+    salvarLogin();
     window.location.href = "../tabela/tabela.html";
     return;
   }
 
-  if(
+  if (
     nome_login.value.trim() === "" ||
     email_login.value.trim() === "" ||
     senha_login.value.trim() === "" ||
@@ -297,7 +309,29 @@ function confirma_login(event) {
   ) {
     alert("Adicione todas as informações!");
     return;
-  }  else {
-    alert("Usuário ou senha incorretos!");
+  } else {
+    login = [nome_login.value, email_login.value, senha_login.value, telefone_login.value, endereco_login.value, numero_login.value];
+    salvarLogin();
+    window.location.href = "../produtos/produtos.html";
+  }
+}
+
+if (bnt_login) {
+  bnt_login.addEventListener('click', confirma_login);
+}
+
+if (areaProdutos || areaCarrinho) {
+  if (!login[0] || !login[1]) {
+    const tela = document.createElement('iframe');
+    tela.src = '../bloqueio/acesso.html';
+    tela.style.position = 'fixed';
+    tela.style.top = '0';
+    tela.style.left = '0';
+    tela.style.width = '100%';
+    tela.style.height = '100%';
+    tela.style.border = 'none';
+    tela.style.zIndex = '9999';
+    tela.style.background = 'white';
+    document.body.appendChild(tela);
   }
 }
