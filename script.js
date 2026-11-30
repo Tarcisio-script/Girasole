@@ -1,17 +1,3 @@
-// ============================================================
-// SCRIPT ÚNICO DA LOJA (produtos, carrinho, tabela admin e login)
-// O mesmo arquivo é usado em várias páginas HTML. Por isso quase
-// todo bloco começa com um "if (elemento)": o código só roda na
-// página onde aquele elemento existe.
-// ============================================================
-
-// Referência a um elemento da página (não é usada em nenhum outro lugar do código)
-const select_carrinho = document.getElementById('select_carrinho');
-
-
-// Imagem padrão para produtos cadastrados pelo administrador
-const FOTO_NOVO = 'imagem-novo.jpg';
-
 // ------------------------------------------------------------
 // 1) DADOS INICIAIS DOS PRODUTOS
 // Cada produto é um array: [nome, preço, categoria, estoque, foto]
@@ -421,7 +407,7 @@ if (bnt_login) {
 // Nas páginas de produtos e carrinho, se o usuário não fez login,
 // cobre a tela inteira com um iframe da página "acesso.html".
 // ------------------------------------------------------------
-if (areaProdutos || areaCarrinho) {
+if (areaCarrinho) {
   if (!login[0] || !login[1]) { // sem nome ou sem e-mail/senha = não logado
     const tela = document.createElement('iframe');
     tela.src = '../bloqueio/acesso.html';
