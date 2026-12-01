@@ -1,0 +1,102 @@
+header {
+  position: static;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #7f534b;
+  border-bottom: 5px solid #00af54;
+}
+
+.loja {
+  color: #ffd639;
+  font-size: 21px;
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.nav a {
+  color: #eafdf8;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid #eafdf8;
+  border-radius: 999px;
+}
+
+.nav a:hover {
+  color: #ffd639;
+  border-color: #ffd639;
+}
+
+.nav a.ativo {
+  background: #ffd639;
+  border-color: #ffd639;
+  color: #7f534b;
+  font-weight: 600;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url("flori.jpg");
+}
+
+/* centraliza o container na tela */
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* o container principal */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* os dois contêineres de dentro (links) */
+.opcao {
+  width: 220px;
+  padding: 32px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: #e1e140;
+  background: #3ab138;
+  border: 2px solid #222;
+  border-radius: 12px;
+}
+
+.opcao:hover,
+.opcao:focus-visible {
+  background: #0f5d20;
+  color: #fff;
+}
+
+/* no celular, um embaixo do outro */
+@media (max-width: 560px) {
+  .container {
+    flex-direction: column;
+  }
+  .opcao {
+    width: 100%;
+  }
+}
