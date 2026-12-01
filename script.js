@@ -1,3 +1,5 @@
+// Imagem padrão para produtos cadastrados pelo administrador
+const FOTO_NOVO = 'imagem-novo.jpg';
 // ------------------------------------------------------------
 // 1) DADOS INICIAIS DOS PRODUTOS
 // Cada produto é um array: [nome, preço, categoria, estoque, foto]
